@@ -3,18 +3,23 @@ import java.util.List;
 
 public class Main {
 
+    // Dados exibidos no cabeçalho do sistema
     private static final String NOME_ALUNO = "Gabriel Carlos Dias Lourenço";
     private static final String NOME_PROFESSOR = "Brenno Pimenta";
     private static final String NOME_FACULDADE = "UNIFAN - Centro Universitário Alfredo Nasser";
     private static final String LINHA = "==================================================";
 
+    // Método principal: executa o quiz do início ao fim
     public static void main(String[] args) {
+        // Cria a lista com as 15 questões do quiz
         List<Questao> questoes = criarQuestoes();
 
         exibirCabecalho();
 
+        // Contador de respostas corretas
         int acertos = 0;
 
+        // Percorre todas as questões, exibindo cada uma e lendo a resposta do usuário
         for (int i = 0; i < questoes.size(); i++) {
             Questao questao = questoes.get(i);
 
@@ -23,6 +28,7 @@ public class Main {
 
             String resposta = questao.leiaResposta();
 
+            // Verifica a resposta e soma um acerto quando estiver correta
             if (questao.isCorreta(resposta)) {
                 acertos++;
             }
@@ -31,6 +37,7 @@ public class Main {
         exibirResultado(acertos, questoes.size());
     }
 
+    // Exibe o cabeçalho com o nome do aluno, do professor e da faculdade
     private static void exibirCabecalho() {
         System.out.println(LINHA);
         System.out.println("            QUIZ - PROGRAMAÇÃO EM JAVA");
@@ -42,7 +49,9 @@ public class Main {
         System.out.println();
     }
 
+    // Exibe o total de acertos, a porcentagem (2 casas decimais) e a mensagem de agradecimento
     private static void exibirResultado(int acertos, int total) {
+        // Calcula a porcentagem de acertos em relação ao total de questões
         double porcentagem = (acertos * 100.0) / total;
 
         System.out.println(LINHA);
@@ -55,6 +64,7 @@ public class Main {
         System.out.println(LINHA);
     }
 
+    // Cria um objeto Questao preenchendo o enunciado, as 5 alternativas e a letra correta
     private static Questao criarQuestao(String pergunta, String a, String b, String c, String d, String e, String correta) {
         Questao questao = new Questao();
         questao.pergunta = pergunta;
@@ -67,6 +77,7 @@ public class Main {
         return questao;
     }
 
+    // Monta a lista (ArrayList) com as 15 questões sobre programação em Java
     private static List<Questao> criarQuestoes() {
         List<Questao> questoes = new ArrayList<>();
 
